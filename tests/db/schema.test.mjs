@@ -171,8 +171,10 @@ expect('응시 화면에 정답 없음', !JSON.stringify(v).includes('correct'),
 expect('미승인 문항 없음(B4)', v.questions.every(q => good.includes(Number(q.question_id))), v.questions.map(q => q.question_id));
 const v2 = (await as('player1', 'select qz_attempt_view($1) as v', [cid])).rows[0].v;
 // 공고 2.2-7 "문항별 선택지 순서를 섞어": 한 응시 안에서 문항마다 선택지 순서가 같기만 하면 안 됨
-const perQ = new Set(v.questions.map(q => q.choices.map(c => c.no).join(',')));
+const co1 = (await admin('select choice_orders from qz_attempts where contest_id=$1 order by id limit 1', [cid]))[0].choice_orders;
+const perQ = new Set(Object.values(co1).map(JSON.stringify));
 expect('B16b 문항별 선택지 순서가 모두 같지 않음(5문항)', perQ.size > 1, [...perQ]);
+expect('F2 응시 화면의 no는 보이는 위치 1~4(섞기 전 번호를 보내지 않음)', v.questions.every(q => q.choices.map(c => c.no).join(',') === '1,2,3,4'), v.questions.map(q => q.choices.map(c => c.no)));
 expect('B11 다시 열어도 같은 순서', JSON.stringify(v.questions) === JSON.stringify(v2.questions), null);
 
 r = await as('player1', 'select qz_record_leave($1) as n', [a1]);
@@ -191,8 +193,14 @@ log(`참고 B16 섞기: 응시자1 순서 ${v.questions.map(q=>q.question_id)} /
 
 // 정답 키
 const key = Object.fromEntries((await admin('select id, correct_choice from qz_questions where id = any($1)', [good])).map(x => [x.id, x.correct_choice]));
-const allRight = Object.fromEntries(good.map(id => [id, key[id]]));
+// 제출은 화면 위치로 보냄: 응시마다 choice_orders에서 정답(섞기 전 번호)의 위치를 찾음
+const posAnswers = async (attemptId, orig) => {
+  const co = (await admin('select choice_orders from qz_attempts where id=$1', [attemptId]))[0].choice_orders;
+  return Object.fromEntries(Object.entries(orig).map(([q, o]) => [q, co[q].indexOf(Number(o)) + 1]));
+};
+const allRightOrig = Object.fromEntries(good.map(id => [id, key[id]]));
 
+const allRight = await posAnswers(a1, allRightOrig);
 r = await as('player2', 'select qz_submit($1, $2)', [a1, JSON.stringify(allRight)]);
 expect('C2 남의 응시 제출 거절', !r.ok, r);
 r = await as('player1', 'select qz_submit($1, $2) as s', [a1, JSON.stringify(allRight)]);
@@ -216,11 +224,11 @@ expect('B20 응시자2는 자기 응시(미제출)만', r.ok && r.rows[0].m.rows
 await admin("update qz_attempts set started_at = now() - interval '315 seconds' where id = $1", [a3]);
 const v3 = (await as('player3', 'select qz_attempt_view($1) as v', [cid])).rows[0].v;
 expect('F16 제한 시간 지나도 문항 보임', v3.questions.length === 5, null);
-r = await as('player3', 'select qz_submit($1, $2) as s', [a3, JSON.stringify(allRight)]);
+r = await as('player3', 'select qz_submit($1, $2) as s', [a3, JSON.stringify(await posAnswers(a3, allRightOrig))]);
 expect('B13 지각 0점', r.ok && r.rows[0].s.is_late === true && r.rows[0].s.score === 0, r);
 
 // 동점: 응시자2도 5점, 풀이 시간을 응시자1과 같게 맞춤
-await as('player2', 'select qz_submit($1, $2)', [a2, JSON.stringify(allRight)]);
+await as('player2', 'select qz_submit($1, $2)', [a2, JSON.stringify(await posAnswers(a2, allRightOrig))]);
 await admin('update qz_attempts set started_at = (select started_at from qz_attempts where id=$1), submitted_at = (select submitted_at from qz_attempts where id=$1) where id=$2', [a1, a2]);
 let lb = (await as(null, 'select * from qz_leaderboard($1)', [cid])).rows;
 log('순위표(외부인): ' + JSON.stringify(lb));

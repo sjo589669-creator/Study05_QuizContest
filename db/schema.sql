@@ -324,7 +324,8 @@ begin
   select jsonb_agg(jsonb_build_object(
            'question_id', q.id,
            'body', q.body,
-           'choices', (select jsonb_agg(jsonb_build_object('no', (o.v)::int, 'text', q.choices[(o.v)::int]) order by o.ord)
+           -- no는 화면에 보이는 위치(1~4). 섞기 전 번호는 브라우저로 보내지 않음(리뷰 F2)
+           'choices', (select jsonb_agg(jsonb_build_object('no', o.ord::int, 'text', q.choices[(o.v)::int]) order by o.ord)
                        from jsonb_array_elements_text(a.choice_orders -> q.id::text) with ordinality as o(v, ord))
          ) order by t.ord)
     into qs
@@ -353,22 +354,23 @@ begin
   return n;
 end $$;
 
--- 답안 제출. p_answers 예: {"12": 3, "15": 1} (문항 id → 섞기 전 번호)
+-- 답안 제출. p_answers 예: {"12": 3, "15": 1} (문항 id → 화면에 보인 위치 1~4). 저장은 섞기 전 번호로 바꿔서 함(리뷰 F2)
 create or replace function public.qz_submit(p_attempt_id bigint, p_answers jsonb)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare a public.qz_attempts; late boolean; s integer;
 begin
   select * into a from public.qz_attempts where id = p_attempt_id for update;
-  if not found or a.player_id <> auth.uid() then
+  if auth.uid() is null or not found or a.player_id <> auth.uid() then
     raise exception '막힘: 자기 응시가 아님' using errcode = '42501';
   end if;
   if a.submitted_at is not null then
     raise exception '막힘: 이미 냈음' using errcode = '42501';
   end if;
   insert into public.qz_responses(attempt_id, question_id, choice)
-  select a.id, (e.key)::bigint, (e.value #>> '{}')::smallint
+  select a.id, (e.key)::bigint,
+         ((a.choice_orders -> e.key) ->> ((e.value #>> '{}')::int - 1))::smallint
     from jsonb_each(coalesce(p_answers, '{}'::jsonb)) as e
-   where (e.key)::bigint = any(a.question_order)
+   where e.key ~ '^[0-9]+$' and (e.key)::bigint = any(a.question_order)
      and (e.value #>> '{}') in ('1', '2', '3', '4');
   late := now() > a.started_at + interval '300 seconds';
   if late then
