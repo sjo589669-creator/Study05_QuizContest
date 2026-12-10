@@ -17,3 +17,12 @@ union all
 select '정책', tablename, policyname || ' (' || cmd || ')'
   from pg_policies where schemaname = 'public' and tablename like 'qz\_%'
 order by 1, 2, 3;
+
+-- 함수 실행 권한: qz_ 함수마다 anon/authenticated가 실행할 수 있는지(리뷰 기타)
+select p.proname as 함수,
+       has_function_privilege('anon', p.oid, 'execute') as anon_실행,
+       has_function_privilege('authenticated', p.oid, 'execute') as authenticated_실행,
+       p.prosecdef as security_definer
+  from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+ where n.nspname = 'public' and p.proname like 'qz\_%'
+ order by 1;

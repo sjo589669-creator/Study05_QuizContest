@@ -2,6 +2,7 @@
 // 문항 전체를 1개 화면에 보이고(공고 2.6.6), 화면을 벗어난 횟수를 기록함(공고 2.2-8).
 // 제출은 제한 시간이 지나도 막지 않음. 지각 판단은 DB가 서버 시각으로 함(공고 2.2-5).
 import { useEffect, useRef, useState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { recordLeave, submitAnswers } from '@/app/actions';
 
 export default function AttemptForm({ contestId, view }) {
@@ -68,7 +69,13 @@ export default function AttemptForm({ contestId, view }) {
           ))}
         </div>
       ))}
-      <button data-testid="submit-answers" type="submit">답안 제출</button>
+      <SubmitButton />
     </form>
   );
+}
+
+// 제출 중에는 단추를 잠가 두 번 보내지 않게 함(리뷰 기타: 두 번째 "막힘: 이미 냈음"이 첫 결과를 덮는 일 방지)
+function SubmitButton() {
+  const { pending } = useFormStatus();
+  return <button data-testid="submit-answers" type="submit" disabled={pending}>{pending ? '제출 중…' : '답안 제출'}</button>;
 }
