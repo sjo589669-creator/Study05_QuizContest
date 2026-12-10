@@ -160,6 +160,9 @@ expect('응시 화면 문항 5개', v.questions.length === 5, v);
 expect('응시 화면에 정답 없음', !JSON.stringify(v).includes('correct'), v);
 expect('미승인 문항 없음(B4)', v.questions.every(q => good.includes(Number(q.question_id))), v.questions.map(q => q.question_id));
 const v2 = (await as('player1', 'select qz_attempt_view($1) as v', [cid])).rows[0].v;
+// 공고 2.2-7 "문항별 선택지 순서를 섞어": 한 응시 안에서 문항마다 선택지 순서가 같기만 하면 안 됨
+const perQ = new Set(v.questions.map(q => q.choices.map(c => c.no).join(',')));
+expect('B16b 문항별 선택지 순서가 모두 같지 않음(5문항)', perQ.size > 1, [...perQ]);
 expect('B11 다시 열어도 같은 순서', JSON.stringify(v.questions) === JSON.stringify(v2.questions), null);
 
 r = await as('player1', 'select qz_record_leave($1) as n', [a1]);
