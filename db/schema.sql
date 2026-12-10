@@ -183,6 +183,10 @@ begin
   c := public.qz__own_contest(p_contest_id);
   perform public.qz__before_start(c);
   update public.qz_contests set source_text = coalesce(p_text, '') where id = p_contest_id;
+  -- 자료가 바뀌면, 근거 문장이 새 자료에 없는 승인 문항은 다시 초안으로 돌림(공고 2.5-3. 리뷰 F1)
+  update public.qz_questions set approved = false
+   where contest_id = p_contest_id and approved
+     and (btrim(evidence) = '' or position(btrim(evidence) in coalesce(p_text, '')) = 0);
 end $$;
 
 create or replace function public.qz_get_source(p_contest_id bigint)
