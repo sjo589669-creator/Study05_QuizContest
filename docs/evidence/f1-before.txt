@@ -1,0 +1,77 @@
+$ node tests/db/schema.test.mjs db/schema.sql   (F1 시험 추가, 고치기 전)
+schema.sql 실행: 오류 없음
+PASS 역할 선택 setter1
+PASS 역할 선택 setter2
+PASS 역할 선택 player1
+PASS 역할 선택 player2
+PASS 역할 선택 player3
+PASS B1 역할 변경 거절
+PASS B1 역할 직접 UPDATE 거절
+PASS qz_profiles는 자기 행만
+PASS 응시자 개최 거절
+PASS B5 과거 시작 거절
+PASS B6 5분 거절
+PASS B6 25시간 거절
+PASS B6 경계: 정확히 24시간 허용
+PASS B6 경계: 정확히 6분 허용
+PASS 대회 개최
+PASS B3 남의 대회 자료 저장 거절
+PASS 자료 저장
+PASS 응시자는 자료 열 읽기 거절
+PASS 외부인 대회 목록 읽기(시작 전 대회 포함)
+PASS C3 남의 자료 읽기 거절
+PASS B3 남의 대회 문항 저장 거절
+PASS B23 최상급+기준 없음 승인 거절
+PASS B23 근거가 자료에 없음 승인 거절
+PASS B23 출처 없음 승인 거절
+PASS B23 같은 선택지 승인 거절
+PASS 정상 문항 승인
+PASS 남의 문항 승인 거절
+PASS 응시자 문항 표 직접 읽기 거절
+PASS B18 외부인 정답 읽기 거절
+PASS 응시자 문항 직접 INSERT 거절
+FAIL F1 자료를 바꾸면 근거가 사라진 승인 문항은 승인 취소됨 :: {"approved":true}
+PASS B7 시작 전 응시 거절
+PASS B8 승인 4개 응시 거절
+PASS B9 시작 뒤 승인 거절
+PASS B9 시작 뒤 승인 취소 거절
+PASS B9 시작 뒤 문항 추가 거절
+PASS B9 시작 뒤 문항 삭제 거절
+PASS B9 시작 뒤 시각 변경 거절
+PASS B9 시작 뒤 자료 변경 거절
+PASS B2 출제자 응시 거절
+PASS 응시 시작
+PASS B10 재응시 거절
+PASS 응시 화면 문항 5개
+PASS 응시 화면에 정답 없음
+PASS 미승인 문항 없음(B4)
+PASS B16b 문항별 선택지 순서가 모두 같지 않음(5문항)
+PASS B11 다시 열어도 같은 순서
+PASS B17 이탈 2번
+PASS C2 남의 응시 이탈 기록 거절
+PASS 이탈 횟수 직접 UPDATE 거절
+참고 B16 섞기: 응시자1 순서 5,8,9,7,6 / 응시자2 순서 6,8,5,9,7
+PASS C2 남의 응시 제출 거절
+PASS 제출 5점
+PASS B12 다시 제출 거절
+PASS B22 점수 직접 UPDATE 거절
+PASS 답안 직접 DELETE 거절
+PASS 답안 직접 INSERT 거절
+PASS B19 공개 전 정답 없음
+PASS B20 응시자2는 자기 응시(미제출)만
+PASS F16 제한 시간 지나도 문항 보임
+PASS B13 지각 0점
+순위표(외부인): [{"rank":1,"display_name":"player1","score":5,"elapsed":0},{"rank":1,"display_name":"player2","score":5,"elapsed":0}]
+PASS B21 지각 제외, 2행
+PASS B15 동점 같은 순위
+PASS 순위표에 이메일 등 다른 열 없음
+PASS 출제자 응시 목록 3행, 이탈 2
+PASS 남의 대회 응시 목록 거절
+PASS 응시자 응시 목록 거절
+PASS 응시자 출제자용 문항 읽기 거절
+PASS 공개 뒤 정답 보임
+PASS 외부인 응시 함수 실행 거절
+PASS 외부인 역할 함수 실행 거절
+PASS 내부 도우미 함수 실행 거절
+
+결과: 통과 70, 실패 1

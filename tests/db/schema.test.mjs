@@ -124,6 +124,16 @@ expect('B18 외부인 정답 읽기 거절', !r.ok, r);
 r = await as('player1', "insert into qz_questions(contest_id, body, choices, correct_choice, approved) values ($1,'x','{a,b,c,d}',1,true)", [cid]);
 expect('응시자 문항 직접 INSERT 거절', !r.ok, r);
 
+// F1(code-reviewer): 승인한 뒤 자료를 바꾸면 근거가 자료에 없는 문항이 승인 상태로 남으면 안 됨(공고 2.5-3)
+{
+  const c2 = (await as('setter1', "select qz_create_contest('F1', now()+interval '1 hour', now()+interval '2 hour') as id")).rows[0].id;
+  await as('setter1', 'select qz_save_source($1, $2)', [c2, '근거문장 하나가 여기 있다.']);
+  const q2 = (await as('setter1', 'select qz_save_question($1,null,$2,$3,1::smallint,$4,$5,$6,$7) as id', [c2, 'F1 문항', ['a','b','c','d'], '', '근거문장 하나가 여기 있다.', '자료', 'manual'])).rows[0].id;
+  await as('setter1', 'select qz_set_approval($1, true)', [q2]);
+  await as('setter1', 'select qz_save_source($1, $2)', [c2, '전혀 다른 글']);
+  const st = (await admin('select approved from qz_questions where id=$1', [q2]))[0].approved;
+  expect('F1 자료를 바꾸면 근거가 사라진 승인 문항은 승인 취소됨', st === false, { approved: st });
+}
 // 시작 전 응시
 r = await as('player1', 'select qz_start_attempt($1)', [cid]);
 expect('B7 시작 전 응시 거절', !r.ok, r);
