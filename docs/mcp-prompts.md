@@ -23,8 +23,8 @@ Supabase MCP는 처음 쓸 때 브라우저에서 Supabase 로그인과 허락�
 
 ```
 Playwright MCP로 https://study05-quiz-contest.vercel.app 를 열어 다음을 시험하고, 단계마다 무엇을 눌렀고 화면에 무엇이 보였는지 표로 보고해 줘. 로그인은 하지 마.
-1. 첫 화면에 data-testid가 contest-card인 카드가 몇 개인지, 각 카드의 contest-title과 contest-status
-2. 첫 번째 대회를 눌러 대회 화면에 contest-title, contest-starts-at, contest-ends-at이 있는지
+1. 첫 화면에 data-testid가 contest-link인 대회 링크가 몇 개인지, 각 링크의 글과 옆에 보이는 상태(진행 중/끝남 등)
+2. 첫 번째 대회 링크를 눌러 대회 화면의 제목, 시작·종료 시각, leaderboard-link가 있는지
 3. 그 대회의 순위표 화면(/contests/<id>/leaderboard)에서 leaderboard-row의 개수와 첫 행의 내용
 4. 로그인하지 않은 상태로 /contests/new 에 들어가면 무엇이 보이는지
 5. 로그인 칸에 없는 계정 no-such-user@example.invalid 와 아무 비밀번호를 넣고 login-submit을 눌렀을 때 result에 나온 글
