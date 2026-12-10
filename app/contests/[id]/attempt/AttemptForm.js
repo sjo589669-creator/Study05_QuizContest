@@ -9,16 +9,19 @@ export default function AttemptForm({ contestId, view }) {
   const [leaves, setLeaves] = useState(view.leave_count);
   const away = useRef(false);
   // 서버 시각과 브라우저 시각의 차이를 보정해 남은 시간을 표시만 함
-  const skew = useRef(new Date(view.server_now).getTime() - Date.now());
+  // 서버 HTML에는 시간을 넣지 않고(null), 브라우저에 붙은 뒤 계산함: 서버와 브라우저의 Date.now()가 달라
+  // 첫 화면 글이 어긋나면 React가 hydration 오류를 냄
+  const skew = useRef(0);
   const deadline = new Date(view.deadline).getTime();
-  const [left, setLeft] = useState(() => Math.max(0, Math.ceil((deadline - (Date.now() + skew.current)) / 1000)));
+  const [left, setLeft] = useState(null);
 
   useEffect(() => {
-    const t = setInterval(() => {
-      setLeft(Math.max(0, Math.ceil((deadline - (Date.now() + skew.current)) / 1000)));
-    }, 500);
+    skew.current = new Date(view.server_now).getTime() - Date.now();
+    const tick = () => setLeft(Math.max(0, Math.ceil((deadline - (Date.now() + skew.current)) / 1000)));
+    tick();
+    const t = setInterval(tick, 500);
     return () => clearInterval(t);
-  }, [deadline]);
+  }, [deadline, view.server_now]);
 
   useEffect(() => {
     // 탭이 숨겨지거나 창이 포커스를 잃으면 1번 기록. 돌아올 때까지 중복으로 세지 않음
@@ -47,8 +50,8 @@ export default function AttemptForm({ contestId, view }) {
     };
   }, [view.attempt_id]);
 
-  const mm = String(Math.floor(left / 60)).padStart(2, '0');
-  const ss = String(left % 60).padStart(2, '0');
+  const mm = left === null ? '--' : String(Math.floor(left / 60)).padStart(2, '0');
+  const ss = left === null ? '--' : String(left % 60).padStart(2, '0');
 
   return (
     <form action={submitAnswers}>

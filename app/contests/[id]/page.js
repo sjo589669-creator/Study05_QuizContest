@@ -7,6 +7,7 @@ import {
   saveSource, aiDraft, saveQuestion, setApproval, deleteQuestion, startAttempt, updateContest,
 } from '@/app/actions';
 import Result from '@/components/Result';
+import SubmitButton from '@/components/SubmitButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -69,7 +70,7 @@ export default async function ContestPage({ params, searchParams }) {
             <form action={startAttempt}>
               <input type="hidden" name="contest_id" value={id} />
               <p className="muted">한 대회에 한 번만 응시할 수 있고, 시작하면 다시 시작할 수 없습니다.</p>
-              <button data-testid="start-attempt" type="submit">응시 시작</button>
+              <SubmitButton data-testid="start-attempt">응시 시작</SubmitButton>
             </form>
           ) : (
             <p className="muted">{status === '시작 전' ? '시작 시각부터 응시할 수 있습니다.' : '종료된 대회입니다.'}</p>
@@ -92,7 +93,7 @@ export default async function ContestPage({ params, searchParams }) {
                     <label>시작 시각 <input type="datetime-local" name="starts_at" defaultValue={toKstInput(c.starts_at)} required /></label>
                     <label>종료 시각 <input type="datetime-local" name="ends_at" defaultValue={toKstInput(c.ends_at)} required /></label>
                   </div>
-                  <button type="submit">저장</button>
+                  <SubmitButton>저장</SubmitButton>
                 </form>
               </details>
             )}
@@ -104,8 +105,8 @@ export default async function ContestPage({ params, searchParams }) {
               <form action={saveSource}>
                 <input type="hidden" name="contest_id" value={id} />
                 <label>자료(글을 붙여 넣음) <textarea data-testid="source-text" name="source_text" defaultValue={source} /></label>
-                <button data-testid="source-save" type="submit">자료 저장</button>
-                <button data-testid="ai-draft" type="submit" formAction={aiDraft} className="secondary">AI 초안 만들기</button>
+                <SubmitButton data-testid="source-save">자료 저장</SubmitButton>
+                <SubmitButton data-testid="ai-draft" formAction={aiDraft} className="secondary" pendingText="처리 중…">AI 초안 만들기</SubmitButton>
               </form>
             </section>
           )}
@@ -127,7 +128,7 @@ export default async function ContestPage({ params, searchParams }) {
                 <label>판단 기준(최상급 표현이 있으면 필수) <input data-testid="question-criterion" type="text" name="criterion" /></label>
                 <label>근거 문장(자료에서 그대로) <textarea data-testid="question-evidence" name="evidence" /></label>
                 <label>근거의 출처 <input data-testid="question-evidence-source" type="text" name="evidence_source" /></label>
-                <button data-testid="question-save" type="submit">문항 저장(초안)</button>
+                <SubmitButton data-testid="question-save">문항 저장(초안)</SubmitButton>
               </form>
             </section>
           )}
@@ -149,13 +150,13 @@ export default async function ContestPage({ params, searchParams }) {
                       <input type="hidden" name="question_id" value={q.id} />
                       <input type="hidden" name="approve" value={q.approved ? 'false' : 'true'} />
                       {q.approved
-                        ? <button type="submit" className="secondary">승인 취소</button>
-                        : <button data-testid="question-approve" type="submit">승인</button>}
+                        ? <SubmitButton className="secondary">승인 취소</SubmitButton>
+                        : <SubmitButton data-testid="question-approve">승인</SubmitButton>}
                     </form>
                     <form action={deleteQuestion}>
                       <input type="hidden" name="contest_id" value={id} />
                       <input type="hidden" name="question_id" value={q.id} />
-                      <button type="submit" className="secondary">삭제</button>
+                      <SubmitButton className="secondary">삭제</SubmitButton>
                     </form>
                   </div>
                 )}

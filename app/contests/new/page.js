@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/supabase/server';
 import { createContest } from '@/app/actions';
 import Result from '@/components/Result';
+import SubmitButton from '@/components/SubmitButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +23,7 @@ export default async function NewContest({ searchParams }) {
           <label>종료 시각(한국 시각) <input data-testid="contest-ends" type="datetime-local" name="ends_at" required /></label>
         </div>
         <p className="muted">시작 시각은 지금 이후, 대회 길이는 6분 이상 24시간 이하입니다.</p>
-        <button data-testid="contest-save" type="submit">저장</button>
+        <SubmitButton data-testid="contest-save" pendingText="저장 중…">저장</SubmitButton>
       </form>
     </section>
   );

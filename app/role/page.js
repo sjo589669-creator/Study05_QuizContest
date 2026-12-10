@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/supabase/server';
 import { chooseRole } from '@/app/actions';
 import Result from '@/components/Result';
+import SubmitButton from '@/components/SubmitButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +23,7 @@ export default async function RolePage({ searchParams }) {
         <label>표시 이름(순위표에 보임) <input type="text" name="display_name" defaultValue={suggested} maxLength={40} required /></label>
         <label><input type="radio" name="role" value="setter" required /> 출제자: 대회를 개최하고 문항을 등록함</label>
         <label><input type="radio" name="role" value="player" /> 응시자: 대회에 응시함</label>
-        <button type="submit">이 역할로 정하기</button>
+        <SubmitButton>이 역할로 정하기</SubmitButton>
       </form>
     </section>
   );

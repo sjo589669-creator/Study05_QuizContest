@@ -5,6 +5,7 @@ import { getSession } from '@/lib/supabase/server';
 import { signInWithEmail, signInWithGithub, signOut } from '@/app/actions';
 import { fmtKst, contestStatus } from '@/lib/time';
 import Result from '@/components/Result';
+import SubmitButton from '@/components/SubmitButton';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,17 +26,17 @@ export default async function Home({ searchParams }) {
         {user ? (
           <div>
             <p>{profile.display_name}<span className="badge">{profile.role === 'setter' ? '출제자' : '응시자'}</span></p>
-            <form action={signOut}><button data-testid="logout" type="submit">로그아웃</button></form>
+            <form action={signOut}><SubmitButton data-testid="logout">로그아웃</SubmitButton></form>
           </div>
         ) : (
           <div>
             <form action={signInWithEmail}>
               <label>이메일 <input data-testid="login-email" type="email" name="email" autoComplete="username" required /></label>
               <label>비밀번호 <input data-testid="login-password" type="password" name="password" autoComplete="current-password" required /></label>
-              <button data-testid="login-submit" type="submit">로그인</button>
+              <SubmitButton data-testid="login-submit" pendingText="로그인 중…">로그인</SubmitButton>
             </form>
             <form action={signInWithGithub}>
-              <button data-testid="login-github" type="submit" className="secondary">깃허브로 로그인</button>
+              <SubmitButton data-testid="login-github" className="secondary">깃허브로 로그인</SubmitButton>
             </form>
             <p className="muted">로그인하지 않아도 대회 목록, 대회 화면, 순위표를 볼 수 있습니다.</p>
           </div>
