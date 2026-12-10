@@ -70,3 +70,19 @@ C2 남의 응시 이탈 기록(1) → 403 code=42501 막힘: 기록할 수 있�
 ## 판정
 
 - 금지 요청 37개 모두 거절(표 권한 42501 또는 함수 안 검사 "막힘"), 허용 요청 3개(자기 프로필 1행, 대회 목록 4열, 순위표 4열)만 성공 → docs/DESIGN.md 2.3·2.4절과 같음
+
+## 다시 배포한 뒤 (빌드 a8af287, 응시자2 로그인 상태)
+숨은 iframe에 console.error/warn, uncaught, unhandledrejection을 가로채고 3.5초 기다려 모음.
+
+| 경로 | 오류 | Application error | build-sha |
+|---|---|---|---|
+| / | 없음 | 아님 | a8af287 |
+| /contests/1 | 없음 | 아님 | a8af287 |
+| /contests/3 | 없음 | 아님 | a8af287 |
+| /contests/3/my | 없음 | 아님 | a8af287 |
+| /contests/3/attempt | 없음 | 아님 | a8af287 |
+| /contests/1/leaderboard | 없음 | 아님 | a8af287 |
+| /contests/new | 없음 | 아님 | a8af287 |
+| /role | 없음 | 아님 | a8af287 |
+
+진행 중 응시 화면(타이머가 도는 화면)은 아직 시험하지 않음 → 새 대회가 필요함.
