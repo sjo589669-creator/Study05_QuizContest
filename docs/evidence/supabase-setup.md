@@ -16,3 +16,11 @@
   - build-sha "9c51a76", submitter "1981 조서형"
   - data-testid: login-email, login-password, login-submit, login-github, build-sha, submitter
   - 대회 목록: "아직 대회가 없습니다." (DB 읽기 오류 없음)
+
+# 깃허브 로그인과 채점용 계정 (2026-12-10)
+
+- 21:55 Claude 앱 브라우저에서 배포 앱의 login-github 클릭 → github.com/login/oauth/authorize 로 이동 확인
+  (redirect_uri=https://ofombleexwkxdhcnjlpr.supabase.co/auth/v1/callback, redirect_to=https://study05-quiz-contest.vercel.app/auth/callback, scope=user:email)
+- 22:00 사용자가 크롬에서 깃허브 승인 → 앱의 /role(역할 선택) 화면으로 돌아옴. 화면 아래 build-sha 7dcdf7c (화면 캡처: 사용자 보관)
+- 22:45 Supabase Users에 채점용 계정 5개 생성(Auto Confirm). 비밀번호는 저장소에 없음 (Users 목록 캡처: 사용자 보관)
+- 22:48 db/seed-grading-profiles.sql 실행 → 5행: 출제자1·2 setter, 응시자1·2·3 player, confirmed 모두 true (캡처: 사용자 보관)
