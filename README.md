@@ -1,6 +1,6 @@
 # Study05_QuizContest — 공정한 온라인 퀴즈 대회 웹 앱
 
-- 앱 주소: (Vercel 배포 뒤 적음)
+- 앱 주소: https://study05-quiz-contest.vercel.app
 - 제출자: 1981 조서형
 
 ## 쓰는 법 (공고 4.2-2)
