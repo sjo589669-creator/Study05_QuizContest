@@ -21,8 +21,13 @@ export default function AttemptForm({ contestId, view }) {
 
   useEffect(() => {
     // 탭이 숨겨지거나 창이 포커스를 잃으면 1번 기록. 돌아올 때까지 중복으로 세지 않음
+    // 새로 고침이나 제출로 페이지를 떠날 때도 visibilitychange(hidden)가 오므로, 그때는 세지 않음
+    let unloading = false;
+    const onUnload = () => { unloading = true; };
+    window.addEventListener('beforeunload', onUnload);
+    window.addEventListener('pagehide', onUnload);
     const leave = async () => {
-      if (away.current) return;
+      if (unloading || away.current) return;
       away.current = true;
       const n = await recordLeave(view.attempt_id);
       if (typeof n === 'number') setLeaves(n);
@@ -33,6 +38,8 @@ export default function AttemptForm({ contestId, view }) {
     window.addEventListener('focus', back);
     document.addEventListener('visibilitychange', onVis);
     return () => {
+      window.removeEventListener('beforeunload', onUnload);
+      window.removeEventListener('pagehide', onUnload);
       window.removeEventListener('blur', leave);
       window.removeEventListener('focus', back);
       document.removeEventListener('visibilitychange', onVis);
