@@ -299,8 +299,10 @@ begin
   -- 응시자마다 문항 순서와 선택지 순서를 섞음 (공고 2.2-7)
   select array_agg(id order by random()) into q_order
     from public.qz_questions where contest_id = p_contest_id and approved;
+  -- 선택지 순서는 문항마다 따로 섞음. 하위 쿼리가 qid를 참조해야 문항(행)마다 다시 계산됨.
+  -- (참조가 없으면 Postgres가 한 번만 계산해 모든 문항에 같은 순서를 씀: 커밋 ba22fbb에서 재현)
   select jsonb_object_agg(qid::text,
-           (select jsonb_agg(k order by random()) from generate_series(1, 4) as k))
+           (select jsonb_agg(k order by random()) from generate_series(1, 4) as k where qid is not null))
     into c_orders from unnest(q_order) as qid;
   insert into public.qz_attempts(contest_id, player_id, question_order, choice_orders)
   values (p_contest_id, auth.uid(), q_order, c_orders) returning id into a_id;
