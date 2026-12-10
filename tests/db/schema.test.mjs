@@ -64,8 +64,12 @@ r = await as('setter1', "select qz_create_contest('x', now()-interval '1 minute'
 expect('B5 과거 시작 거절', !r.ok, r);
 r = await as('setter1', "select qz_create_contest('x', now()+interval '1 hour', now()+interval '1 hour 5 minutes')");
 expect('B6 5분 거절', !r.ok, r);
-r = await as('setter1', "select qz_create_contest('x', now()+interval '1 hour', now()+interval '25 hour')");
+r = await as('setter1', "select qz_create_contest('x', now()+interval '1 hour', now()+interval '26 hour')");
 expect('B6 25시간 거절', !r.ok, r);
+r = await as('setter1', "select qz_create_contest('경계24h', now()+interval '1 hour', now()+interval '25 hour')");
+expect('B6 경계: 정확히 24시간 허용', r.ok, r);
+r = await as('setter1', "select qz_create_contest('경계6m', now()+interval '1 hour', now()+interval '1 hour 6 minutes')");
+expect('B6 경계: 정확히 6분 허용', r.ok, r);
 r = await as('setter1', "select qz_create_contest('대회A', now()+interval '1 hour', now()+interval '2 hour') as id");
 expect('대회 개최', r.ok, r);
 const cid = r.rows?.[0]?.id;
@@ -78,7 +82,7 @@ expect('자료 저장', r.ok, r);
 r = await as('player1', 'select source_text from qz_contests');
 expect('응시자는 자료 열 읽기 거절', !r.ok, r);
 r = await as(null, 'select id, title from qz_contests');
-expect('외부인 대회 목록 읽기', r.ok && r.rows.length === 1, r);
+expect('외부인 대회 목록 읽기(시작 전 대회 포함)', r.ok && r.rows.some(x => x.title === '대회A'), r);
 r = await as('setter2', 'select qz_get_source($1)', [cid]);
 expect('C3 남의 자료 읽기 거절', !r.ok, r);
 
