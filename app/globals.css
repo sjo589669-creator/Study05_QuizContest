@@ -19,3 +19,4 @@ ul.list { list-style: none; padding: 0; } ul.list li { padding: 8px 0; border-bo
 .badge { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 10px; background: #e6ebf3; margin-left: 6px; }
 .choice { display: block; padding: 6px 8px; border: 1px solid #dde1e7; border-radius: 6px; margin: 4px 0; cursor: pointer; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; } .row > * { flex: 1 1 200px; }
+.qbody td { background: #f6f6f6; font-weight: 600; }
