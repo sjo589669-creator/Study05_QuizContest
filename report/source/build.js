@@ -35,7 +35,7 @@ function tbl(blk) {
 const caption = (t) => new Paragraph({ children: [run(t, { bold: true, size: 20 })], alignment: AlignmentType.CENTER, spacing: { before: 60, after: 200 } });
 function figure(blk) {
   return [new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120 },
-    children: [new ImageRun({ type: 'png', data: fs.readFileSync(blk.file), transformation: { width: blk.w * 96, height: blk.h * 96 } })] }),
+    children: [new ImageRun({ type: blk.file.endsWith('.png') ? 'png' : 'jpg', data: fs.readFileSync(blk.file), transformation: { width: blk.w * 96, height: blk.h * 96 } })] }),
     caption(blk.cap)];
 }
 function placeholder(blk) {
