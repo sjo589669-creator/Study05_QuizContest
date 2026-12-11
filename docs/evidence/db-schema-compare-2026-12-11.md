@@ -163,3 +163,9 @@ rls | qz_questions rls=true
 rls | qz_responses rls=true
 table_grant | qz_profiles authenticated SELECT
 ```
+
+## 인덱스 (16:50, 배포 DB에서 pg_indexes 조회 원문)
+```
+qz_attempts_contest_idx CREATE INDEX qz_attempts_contest_idx ON public.qz_attempts USING btree (contest_id) ;; qz_attempts_once CREATE UNIQUE INDEX qz_attempts_once ON public.qz_attempts USING btree (contest_id, player_id) ;; qz_attempts_pkey CREATE UNIQUE INDEX qz_attempts_pkey ON public.qz_attempts USING btree (id) ;; qz_contests_pkey CREATE UNIQUE INDEX qz_contests_pkey ON public.qz_contests USING btree (id) ;; qz_profiles_pkey CREATE UNIQUE INDEX qz_profiles_pkey ON public.qz_profiles USING btree (user_id) ;; qz_questions_contest_idx CREATE INDEX qz_questions_contest_idx ON public.qz_questions USING btree (contest_id) ;; qz_questions_pkey CREATE UNIQUE INDEX qz_questions_pkey ON public.qz_questions USING btree (id) ;; qz_responses_pkey CREATE UNIQUE INDEX qz_responses_pkey ON public.qz_responses USING btree (attempt_id, question_id)
+```
+- schema.sql의 create index 2개(qz_questions_contest_idx, qz_attempts_contest_idx)와 기본 키·유일 제약의 인덱스 6개와 같음
