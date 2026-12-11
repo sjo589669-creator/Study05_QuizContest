@@ -1,0 +1,10 @@
+import { PGlite } from '@electric-sql/pglite';
+import { readFileSync } from 'node:fs';
+const db = new PGlite();
+await db.exec(`create role anon nologin; create role authenticated nologin; create schema auth;
+ create table auth.users(id uuid primary key);
+ create function auth.uid() returns uuid language sql stable as $$ select null::uuid $$;
+ grant usage on schema public to anon, authenticated;`);
+await db.exec(readFileSync(process.argv[2], 'utf8'));
+const r = await db.query(readFileSync(process.argv[3] || '../../db/export-check.sql', 'utf8'));
+console.log(r.rows.map((x) => x.line).join('\n'));
