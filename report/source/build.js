@@ -75,7 +75,7 @@ for (const blk of C) {
 // 표제지
 const center = (t, o = {}, sp = {}) => new Paragraph({ alignment: AlignmentType.CENTER, children: [run(t, o)], spacing: sp });
 const coverInfo = [['과목명', '2026년 2학기 데이터과학 미니프로젝트(AI-X)'], ['보고서 번호', '기말 과제'], ['제출 기한', '2026. 12. 14. 23:59'],
-  ['제출 일자', '2026. 12. 14.'], ['소속', '[학과를 적을 곳]'], ['학번', '1981 (끝 4자리)'], ['성명', '조서형']];
+  ['제출 일자', '2026. 12. 14.'], ['소속', '빅데이터과'], ['학번', '1981 (끝 4자리)'], ['성명', '조서형']];
 const cover = [
   center('', {}, { before: 2600 }),
   center('공정한 온라인 퀴즈 대회 웹 앱의 개발과 검증', { bold: true, size: 40 }, { after: 300 }),

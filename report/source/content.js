@@ -177,14 +177,14 @@ policy  qz_contests  qz_contests_select_all SELECT to anon,authenticated using t
 policy  qz_profiles  qz_profiles_select_own SELECT to authenticated using (user_id = auth.uid())
 table_grant   qz_profiles  authenticated SELECT
 column_grant  qz_contests  anon SELECT(ends_at, id, setter_id, starts_at, title)`);
-ph('그림9. Supabase MCP로 테이블과 RLS 정책, 표 권한을 확인한 대화 화면', '이 대화의 18:30 list_tables, execute_sql 부분');
+fig('figs/fig9.jpg', '그림9. Supabase MCP로 테이블과 RLS 정책, 표 권한을 확인한 대화 화면(세션 "Quiz contest app 기말 과제 검증", 12-11 18:30)', 6.2, 3.23);
 p('그림10은 클로드에게 시켜 Supabase MCP로 접근 설정을 바꾼 화면이다(18:19~18:24). 앱이 읽지 않는 qz_contests.created_at 열의 읽기 권한이 외부인과 로그인 사용자에게 열려 있어, 최소 권한 원칙에 따라 회수했다. 바꾸기 전 조회, apply_migration 실행, 바꾼 뒤 조회의 순서로 진행했다.');
 code(`바꾸기 전 (18:19:28)  anon, authenticated: created_at, ends_at, id, setter_id, starts_at, title
 apply_migration       revoke select (created_at) on public.qz_contests from anon, authenticated;
                       → {"success":true}
 바꾼 뒤   (18:23:24)  anon, authenticated: ends_at, id, setter_id, starts_at, title`);
 p('같은 변경을 db/schema.sql에 반영해 커밋했고(d10d81c), 5.6절의 방법으로 다시 대조했다. 배포 앱의 첫 화면, 대회 화면, 순위표는 응시자와 외부인 모두에게 그대로 보였다. 공개 키로 created_at을 직접 요청하자 "401 code=42501 permission denied for table qz_contests"로 거절되었고, 허용한 열은 200으로 읽혔다(docs/evidence/mcp-access-change-2026-12-11.md).');
-ph('그림10. Supabase MCP로 접근 설정을 바꾼 대화 화면', '이 대화의 18:19~18:24 부분(바꾸기 전 조회, apply_migration, 바꾼 뒤 조회)');
+fig('figs/fig10.jpg', '그림10. Supabase MCP로 접근 설정을 바꾼 대화 화면(같은 세션, 12-11 18:19~18:24)', 6.2, 3.18);
 h2('5.5 보안 헤더와 응답 속도');
 p('12-11 16:02에 보안 헤더를 더했다(6f52788). 다른 사이트가 응시 화면을 iframe으로 감싸는 클릭재킹을 막고, 파일 형식 추측과 X-Powered-By 노출을 없앴다. 배포 뒤 응답 헤더 원문은 다음과 같다.');
 code(`{"sha":"6f52788","status":200,"xfo":"DENY","csp":"frame-ancestors 'none'",
