@@ -30,3 +30,7 @@ X-Powered-By 줄은 나오지 않음(poweredByHeader: false).
 - 순위표(대회 1): `1 | 응시자1 | 5 | 76`
 - 대회 1~5의 순위표 HTML에서 이메일 형태 문자열 검색(/[\w.+-]+@[\w-]+\.[\w.]+/) → 모두 false
   - 처음에는 innerText에 "@"가 있어 이메일 노출로 의심했으나, 원문을 보니 Next.js 스크립트("$@e")와 CSS("@media") 글자였음
+
+## AI 키 설정 (2026-12-11 17:06)
+- 사용자가 Vercel 환경 변수에 OPENROUTER_API_KEY(Secret, Production)를 저장함. 값은 클로드가 보지 않음
+- 환경 변수를 반영하려고 이 기록 커밋을 푸시해 새 Production 배포를 만듦(대시보드 Redeploy는 본인 확인 단계에서 멈춤)
