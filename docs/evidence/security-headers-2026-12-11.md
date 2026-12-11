@@ -34,3 +34,6 @@ X-Powered-By 줄은 나오지 않음(poweredByHeader: false).
 ## AI 키 설정 (2026-12-11 17:06)
 - 사용자가 Vercel 환경 변수에 OPENROUTER_API_KEY(Secret, Production)를 저장함. 값은 클로드가 보지 않음
 - 환경 변수를 반영하려고 이 기록 커밋을 푸시해 새 Production 배포를 만듦(대시보드 Redeploy는 본인 확인 단계에서 멈춤)
+- 17:15:03 배포판 38447ea, 출제자1, 대회 7 "AI 초안 점검 대회"에서 자료를 넣고 ai-draft 클릭 → result(원문):
+  `실패: AI 초안을 만들지 못함(AI 응답 오류 401). 아래 "문항 넣기" 칸에 손으로 문항을 넣어 주세요.`
+  - 키가 서버에 들어가 OpenRouter까지 요청이 갔으나 인증이 거절됨(401). 실패 안내는 공고 2.6.4대로 동작함
