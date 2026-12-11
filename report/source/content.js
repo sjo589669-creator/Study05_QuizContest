@@ -248,7 +248,8 @@ code(`{"at":"Fri Dec 11 2026 16:46:29 GMT+0900","sha":"113a209","score":"5","row
  "bannedRows":["물이 끓는 온도로 정답인 것은? 틀림없이 고르시오 섭씨 100도"]}`);
 p('다. 커밋 e49a9f0에서 본문을 my-answer-row 바깥의 행으로 옮겼다. 같은 화면을 다시 검사하자 bannedRows가 0개였고(16:47:37, 배포판 e49a9f0), 정답 공개 뒤에는 5행 모두 my-choice와 correct-choice가 보였다(16:58:51).');
 h2('6.7 사례7: 이미 막혀 있는 권한을 열려 있다고 보고함');
-p('가. 12-11 18:11 클로드는 그림10에 쓸 변경으로 "Supabase가 기본으로 열어 두는 qz_ 테이블 시퀀스의 사용 권한을 anon과 authenticated에서 빼는 것"을 제안했다. 조회하지 않고 한 말이었다. [이 대화의 18:11 부분 캡처와 세션 이름, 시각을 넣을 곳]');
+p('가. 12-11 18:11 클로드는 그림10에 쓸 변경으로 "Supabase가 기본으로 열어 두는 qz_ 테이블 시퀀스의 사용 권한을 anon과 authenticated에서 빼는 것"을 제안했다. 조회하지 않고 한 말이었다. 그림11은 그 메시지가 보이는 대화 화면이며, 세션 이름은 "Quiz contest app 기말 과제 검증"이다(화면 아래 시계는 캡처한 시각 2026-12-11 19:16).');
+fig('figs/case7b.jpg', '그림11. 사례7: 클로드가 조회 없이 시퀀스 권한 변경을 제안한 대화 화면(세션 "Quiz contest app 기말 과제 검증")', 6.2, 3.5);
 p('나. 실행하기 전에 Supabase SQL Editor에서 시퀀스 권한을 조회했다(18:13, 읽기 전용). 출력은 다음과 같으며, 시퀀스 3개 모두 두 역할의 권한이 이미 없었다(docs/evidence/mcp-access-change-2026-12-11.md).');
 code(`qz_attempts_id_seq authenticated usage=false select=false update=false ;; qz_attempts_id_seq anon usage=false select=false update=false ;;
 qz_contests_id_seq ... usage=false select=false update=false ;; qz_questions_id_seq ... usage=false select=false update=false`);
