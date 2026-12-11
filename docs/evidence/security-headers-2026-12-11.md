@@ -1,0 +1,19 @@
+# 보안 헤더와 AI 초안 저장 실패 안내 (2026-12-11 16:0x KST)
+
+## 찾은 곳 (코드 읽기로 찾음, 04ab7c4 판)
+1. `next.config.mjs`에 응답 헤더 설정이 없음: 다른 사이트가 응시 화면을 iframe으로 감쌀 수 있음(클릭재킹), X-Powered-By 노출
+2. `app/actions.js` aiDraft: AI 응답은 왔으나 DB가 초안 저장을 거절하면 result가 "막힘"으로 시작함. 공고 2.6.4 ai-draft는 실패하면 result에 "실패"를 보이고 손으로 넣는 칸을 안내하라고 함
+
+## 고친 뒤 로컬 확인 (next build && next start, 명령과 출력 원문)
+```
+$ curl -sI http://localhost:3123/contests/1/leaderboard | grep -iE 'HTTP|x-frame|content-security|nosniff|referrer|powered'
+HTTP/1.1 200 OK
+X-Frame-Options: DENY
+Content-Security-Policy: frame-ancestors 'none'
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+```
+X-Powered-By 줄은 나오지 않음(poweredByHeader: false).
+
+- 2번은 OPENROUTER_API_KEY가 없는 지금 배포 앱에서 재현할 수 없어, 코드만 고치고 재현 증거는 없음
+- 배포 앱 확인: 아래에 이어 적음

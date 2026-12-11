@@ -144,7 +144,9 @@ export async function aiDraft(fd) {
     p_correct: draft.correct_choice, p_criterion: draft.criterion, p_evidence: draft.evidence,
     p_evidence_source: draft.evidence_source, p_origin: 'ai',
   });
-  go(`/contests/${id}`, error ? blocked(error) : '제출: AI 초안을 만듦. 승인 전에 내용을 확인하세요');
+  // AI가 만든 초안을 DB가 받지 않은 경우도 AI 초안 실패로 알리고 손으로 넣는 칸을 안내함(공고 2.6.4 ai-draft)
+  if (error) go(`/contests/${id}`, `실패: AI 초안을 저장하지 못함(${blocked(error).replace(/^막힘: /, '')}).${MANUAL}`);
+  go(`/contests/${id}`, '제출: AI 초안을 만듦. 승인 전에 내용을 확인하세요');
 }
 
 // ---------- 응시 (공고 2.2-3~8) ----------
