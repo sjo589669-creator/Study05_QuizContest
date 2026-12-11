@@ -262,7 +262,7 @@ p('가. 클로드는 docs/evidence/console-test-2026-12-11.md 80~87행(커밋 3a
 p('나. 12-12 02:28 이 세션에서 Playwright MCP로 배포판 1a2f07b를 열자 모든 화면에 "Console: 1 errors"가 붙었다. browser_console_messages의 출력 원문은 다음과 같다(docs/evidence/favicon-404-2026-12-12.md).');
 code(`Total messages: 1 (Errors: 1, Warnings: 0)
 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://study05-quiz-contest.vercel.app/favicon.ico:1`);
-ph('그림12. 사례7: Playwright MCP의 browser_console_messages가 favicon.ico 404를 보인 대화 화면(build-sha 1a2f07b가 보이는 결과 포함)', '이 대화의 02:28~02:29 부분');
+fig('figs/fig12.jpg', '그림12. 사례7: 고치기 전(build-sha 1a2f07b) Playwright MCP의 browser_console_messages가 favicon.ico 404를 보인 대화 화면', 4.6, 5.69);
 p('다. 커밋 cc7e13d에 고치기 전 상태를 기록하고, 커밋 6813c39에서 탭 아이콘 app/favicon.ico를 더했다. 배포 뒤 같은 Playwright MCP로 첫 화면, 대회 화면, 순위표, /contests/new를 다시 열자 콘솔 오류가 "Total messages: 0 (Errors: 0, Warnings: 0)"이었고, /favicon.ico는 "200 image/vnd.microsoft.icon"으로 응답했다(02:35, build-sha 6813c39). 그림13은 그 대화 화면이다.');
 fig('figs/fig13.jpg', '그림13. 사례7을 고친 뒤 Playwright MCP로 다시 확인한 대화 화면(build-sha 6813c39, 콘솔 오류 0개)', 6.2, 3.39);
 h2('6.8 사례로 세지 않은 것');
