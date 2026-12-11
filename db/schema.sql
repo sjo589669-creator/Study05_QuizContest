@@ -84,8 +84,8 @@ drop policy if exists qz_profiles_select_own on public.qz_profiles;
 create policy qz_profiles_select_own on public.qz_profiles
   for select to authenticated using (user_id = auth.uid());
 
--- qz_contests: 누구나 목록을 읽되 자료(source_text) 열은 읽을 수 없음
-grant select (id, setter_id, title, starts_at, ends_at, created_at) on public.qz_contests to anon, authenticated;
+-- qz_contests: 누구나 목록을 읽되 자료(source_text) 열은 읽을 수 없음. created_at은 앱이 읽지 않으므로 열어 두지 않음(2026-12-11 Supabase MCP로 변경)
+grant select (id, setter_id, title, starts_at, ends_at) on public.qz_contests to anon, authenticated;
 drop policy if exists qz_contests_select_all on public.qz_contests;
 create policy qz_contests_select_all on public.qz_contests
   for select to anon, authenticated using (true);
