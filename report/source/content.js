@@ -169,8 +169,15 @@ C2 남의 응시 제출 qz_submit(1) → 403 code=42501 막힘: 자기 응시가
 외부인 순위표 qz_leaderboard(1)(허용) → 200 rows=1 cols=rank|display_name|score|elapsed`);
 p('금지 요청 37개는 모두 거절되었고, 허용 요청 3개(자기 프로필, 대회 목록 4열, 순위표)만 성공했다. 또 브라우저로 내려온 페이지와 스크립트 612KB에서 secret 키와 오픈라우터 키를 찾지 못했다.');
 h2('5.4 MCP 대화 화면');
-p('공고 3.3절 4번의 대화 화면 3가지를 제시한다. 그림8은 Playwright MCP로 배포 앱을 시험한 화면이며, docs/mcp-prompts.md의 프롬프트로 만들었다. 그림9와 그림10은 Claude 앱 대화에 Supabase 커넥터(MCP)를 연결해 만들었다.');
-ph('그림8. Playwright MCP로 배포 앱의 기능을 시험한 대화 화면', 'Claude Code에서 docs/mcp-prompts.md 1번 프롬프트 실행. 도구 호출 줄과 결과가 함께 보이게');
+p('공고 3.3절 4번의 대화 화면 3가지를 제시한다. 세 화면 모두 같은 세션("Quiz contest app 기말 과제 검증")에서 만들었다. 그림8은 Claude 데스크톱 앱에 Playwright MCP 서버를 등록하고, 이 대화에서 클로드가 배포 앱을 로그인 없이 시험한 화면이다(12-12 02:28~02:32, 배포판 1a2f07b). 시험한 5단계와 결과는 다음과 같다.');
+code(`1 첫 화면            contest-link 10개(모두 끝남), build-sha 1a2f07b, submitter "1981 조서형"
+2 첫 대회 링크 클릭  "태양계 퀴즈 대회 끝남", 18:41:00~19:01:00, leaderboard-link 있음, 문항·정답 없음
+3 순위표 클릭        leaderboard-row 1개 "1 | 응시자1 | 5 | 17", 이메일 없음
+4 /contests/new      "/"로 돌아가고 result "막힘: 로그인이 필요함"
+5 없는 계정 로그인   result "실패: 로그인하지 못함. 이메일과 비밀번호를 확인하세요"
+콘솔               모든 화면에서 favicon.ico 404 오류 1개 → 6.7절 사례7`);
+ph('그림8. Playwright MCP로 배포 앱의 기능을 시험한 대화 화면(같은 세션, 12-12 02:28~02:32)', '이 대화의 browser_navigate, browser_evaluate, browser_click 호출과 결과, 마지막 결과 표');
+p('그림9와 그림10은 같은 대화에 Supabase 커넥터(MCP)를 연결해 만들었다.');
 p('그림9는 Supabase MCP로 테이블과 접근 설정을 확인한 화면이다(12-11 18:30). list_tables로 qz_ 테이블 5개 모두 RLS가 켜져 있음을 보고, execute_sql로 정책과 표·열 권한을 조회했다. 출력의 일부는 다음과 같다.');
 code(`list_tables: qz_profiles, qz_contests, qz_questions, qz_attempts, qz_responses (rls_enabled: true)
 policy  qz_contests  qz_contests_select_all SELECT to anon,authenticated using true
@@ -250,7 +257,14 @@ p('나. 실행하기 전에 Supabase SQL Editor에서 시퀀스 권한을 조회
 code(`qz_attempts_id_seq authenticated usage=false select=false update=false ;; qz_attempts_id_seq anon usage=false select=false update=false ;;
 qz_contests_id_seq ... usage=false select=false update=false ;; qz_questions_id_seq ... usage=false select=false update=false`);
 p('다. 바꿀 것이 없으므로 시퀀스 변경은 하지 않았다. 대신 앱 코드를 검색해 실제로 열려 있으나 쓰지 않는 권한(qz_contests.created_at)을 찾아 그것을 바꿨다(d10d81c, 5.4절).');
-h2('6.7 사례로 세지 않은 것');
+h2('6.7 사례7: 콘솔 오류가 없다고 기록했으나 favicon.ico 404가 있음');
+p('가. 클로드는 docs/evidence/console-test-2026-12-11.md 80~87행(커밋 3a68f10, 12-11 02:17)에 8개 화면의 콘솔 오류가 모두 "없음"이라고 기록했다. 그때 쓴 방법(같은 파일 76행)은 숨은 iframe에서 console.error 호출만 가로채는 것이어서, 브라우저가 직접 내는 리소스 404 오류는 잡지 못했다.');
+p('나. 12-12 02:28 이 세션에서 Playwright MCP로 배포판 1a2f07b를 열자 모든 화면에 "Console: 1 errors"가 붙었다. browser_console_messages의 출력 원문은 다음과 같다(docs/evidence/favicon-404-2026-12-12.md).');
+code(`Total messages: 1 (Errors: 1, Warnings: 0)
+[ERROR] Failed to load resource: the server responded with a status of 404 () @ https://study05-quiz-contest.vercel.app/favicon.ico:1`);
+ph('그림12. 사례7: Playwright MCP의 browser_console_messages가 favicon.ico 404를 보인 대화 화면(build-sha 1a2f07b가 보이는 결과 포함)', '이 대화의 02:28~02:29 부분');
+p('다. 커밋 cc7e13d에 고치기 전 상태를 기록하고, 커밋 6813c39에서 탭 아이콘 app/favicon.ico를 더했다. 배포 뒤 같은 Playwright MCP로 첫 화면, 대회 화면, 순위표, /contests/new를 다시 열자 콘솔 오류가 "Total messages: 0 (Errors: 0, Warnings: 0)"이었고, /favicon.ico는 "200 image/vnd.microsoft.icon"으로 응답했다(02:35, build-sha 6813c39).');
+h2('6.8 사례로 세지 않은 것');
 p('다음은 틀린 곳을 찾아 고쳤지만, 고치기 전 상태의 증거(공고 3.3절 5번 나.)가 남아 있지 않아 사례로 세지 않았다.');
 b('응시 화면을 새로 고쳐도 화면 이탈로 세던 문제(e441738 → 753168b). 고친 뒤 새로 고침에서 이탈 횟수가 2번 그대로임은 확인했다(12-10 23:35).',
   '응시 화면 남은 시간의 hydration 불일치(a8af287). 고친 뒤 8개 화면의 콘솔 오류가 0개임은 확인했다.',
@@ -284,6 +298,7 @@ C.push({ k: 'appendix', title: '부록: 저장소의 증거 파일', rows: [
   ['docs/evidence/f1-before.txt, f1-after.txt, f2-after.txt', '리뷰 F1·F2 재현과 고친 뒤 출력'],
   ['docs/evidence/mcp-prompt-testid-before.md', '사례4 고치기 전 커밋에서 실행한 출력'],
   ['docs/evidence/final-run-2026-12-11.md', '최종 판 전체 시험, 섞기 통계, 화면 이탈'],
+  ['docs/evidence/favicon-404-2026-12-12.md', 'Playwright MCP 시험, 사례7'],
   ['docs/evidence/mcp-access-change-2026-12-11.md', 'Supabase MCP 접근 설정 변경, 사례6'],
   ['docs/evidence/my-answer-row-2026-12-11.md', '사례5 고치기 전·후와 정답 공개 뒤 출력'],
   ['docs/evidence/db-schema-compare-2026-12-11.md', '배포 DB와 schema.sql 대조'],
