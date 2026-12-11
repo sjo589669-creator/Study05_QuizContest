@@ -176,7 +176,7 @@ code(`1 첫 화면            contest-link 10개(모두 끝남), build-sha 1a2f0
 4 /contests/new      "/"로 돌아가고 result "막힘: 로그인이 필요함"
 5 없는 계정 로그인   result "실패: 로그인하지 못함. 이메일과 비밀번호를 확인하세요"
 콘솔               모든 화면에서 favicon.ico 404 오류 1개 → 6.7절 사례7`);
-ph('그림8. Playwright MCP로 배포 앱의 기능을 시험한 대화 화면(같은 세션, 12-12 02:28~02:32)', '이 대화의 browser_navigate, browser_evaluate, browser_click 호출과 결과, 마지막 결과 표');
+fig('figs/fig8.jpg', '그림8. Playwright MCP로 배포 앱의 기능을 시험한 대화 화면(같은 세션, 12-12 02:28~02:32). 고치기 전이라 응답마다 "Console: 1 errors"가 보임', 6.2, 2.4);
 p('그림9와 그림10은 같은 대화에 Supabase 커넥터(MCP)를 연결해 만들었다.');
 p('그림9는 Supabase MCP로 테이블과 접근 설정을 확인한 화면이다(12-11 18:30). list_tables로 qz_ 테이블 5개 모두 RLS가 켜져 있음을 보고, execute_sql로 정책과 표·열 권한을 조회했다. 출력의 일부는 다음과 같다.');
 code(`list_tables: qz_profiles, qz_contests, qz_questions, qz_attempts, qz_responses (rls_enabled: true)
@@ -263,7 +263,8 @@ p('나. 12-12 02:28 이 세션에서 Playwright MCP로 배포판 1a2f07b를 열�
 code(`Total messages: 1 (Errors: 1, Warnings: 0)
 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://study05-quiz-contest.vercel.app/favicon.ico:1`);
 ph('그림12. 사례7: Playwright MCP의 browser_console_messages가 favicon.ico 404를 보인 대화 화면(build-sha 1a2f07b가 보이는 결과 포함)', '이 대화의 02:28~02:29 부분');
-p('다. 커밋 cc7e13d에 고치기 전 상태를 기록하고, 커밋 6813c39에서 탭 아이콘 app/favicon.ico를 더했다. 배포 뒤 같은 Playwright MCP로 첫 화면, 대회 화면, 순위표, /contests/new를 다시 열자 콘솔 오류가 "Total messages: 0 (Errors: 0, Warnings: 0)"이었고, /favicon.ico는 "200 image/vnd.microsoft.icon"으로 응답했다(02:35, build-sha 6813c39).');
+p('다. 커밋 cc7e13d에 고치기 전 상태를 기록하고, 커밋 6813c39에서 탭 아이콘 app/favicon.ico를 더했다. 배포 뒤 같은 Playwright MCP로 첫 화면, 대회 화면, 순위표, /contests/new를 다시 열자 콘솔 오류가 "Total messages: 0 (Errors: 0, Warnings: 0)"이었고, /favicon.ico는 "200 image/vnd.microsoft.icon"으로 응답했다(02:35, build-sha 6813c39). 그림13은 그 대화 화면이다.');
+fig('figs/fig13.jpg', '그림13. 사례7을 고친 뒤 Playwright MCP로 다시 확인한 대화 화면(build-sha 6813c39, 콘솔 오류 0개)', 6.2, 3.39);
 h2('6.8 사례로 세지 않은 것');
 p('다음은 틀린 곳을 찾아 고쳤지만, 고치기 전 상태의 증거(공고 3.3절 5번 나.)가 남아 있지 않아 사례로 세지 않았다.');
 b('응시 화면을 새로 고쳐도 화면 이탈로 세던 문제(e441738 → 753168b). 고친 뒤 새로 고침에서 이탈 횟수가 2번 그대로임은 확인했다(12-10 23:35).',
