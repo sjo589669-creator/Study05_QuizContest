@@ -1,0 +1,18 @@
+digraph ER {
+  graph [rankdir=LR, fontname="Noto Sans CJK KR", nodesep=0.5, ranksep=0.9, bgcolor=white, dpi=200];
+  node [shape=plaintext, fontname="Noto Sans CJK KR", fontsize=11];
+  edge [fontname="Noto Sans CJK KR", fontsize=10, color="#444444", arrowhead=crow, arrowtail=tee, dir=both];
+  users [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f2f2f2"><tr><td bgcolor="#d9d9d9"><b>auth.users</b></td></tr><tr><td align="left">id (PK)</td></tr><tr><td align="left">email</td></tr></table>>];
+  prof [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#cfe2f3"><b>qz_profiles</b></td></tr><tr><td align="left"><b>user_id</b> (PK, FK)</td></tr><tr><td align="left"><b>display_name</b></td></tr><tr><td align="left"><b>role</b>: setter | player</td></tr><tr><td align="left">created_at</td></tr></table>>];
+  cont [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#cfe2f3"><b>qz_contests</b></td></tr><tr><td align="left"><b>id</b> (PK)</td></tr><tr><td align="left"><b>setter_id</b> (FK)</td></tr><tr><td align="left"><b>title</b>, <b>starts_at</b>, <b>ends_at</b></td></tr><tr><td align="left">source_text</td></tr><tr><td align="left">created_at</td></tr></table>>];
+  ques [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#cfe2f3"><b>qz_questions</b></td></tr><tr><td align="left"><b>id</b> (PK), <b>contest_id</b> (FK)</td></tr><tr><td align="left"><b>body</b>, <b>choices</b> text[4]</td></tr><tr><td align="left"><b>correct_choice</b>, <b>approved</b></td></tr><tr><td align="left">criterion, evidence, evidence_source</td></tr><tr><td align="left">origin, created_at</td></tr></table>>];
+  att [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#cfe2f3"><b>qz_attempts</b></td></tr><tr><td align="left"><b>id</b> (PK), <b>contest_id</b> (FK)</td></tr><tr><td align="left"><b>player_id</b> (FK)</td></tr><tr><td align="left"><b>started_at</b>, <b>submitted_at</b>, <b>score</b></td></tr><tr><td align="left">is_late, leave_count</td></tr><tr><td align="left">question_order, choice_orders</td></tr><tr><td align="left">UNIQUE(contest_id, player_id)</td></tr></table>>];
+  resp [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td bgcolor="#cfe2f3"><b>qz_responses</b></td></tr><tr><td align="left"><b>attempt_id</b> (PK, FK)</td></tr><tr><td align="left"><b>question_id</b> (PK, FK)</td></tr><tr><td align="left"><b>choice</b> 1~4</td></tr></table>>];
+  users -> prof [label="1 : 1", arrowhead=tee];
+  prof -> cont [label="출제자 1 : N"];
+  prof -> att [label="응시자 1 : N"];
+  cont -> ques [label="1 : N"];
+  cont -> att [label="1 : N"];
+  att -> resp [label="1 : N"];
+  ques -> resp [label="1 : N"];
+}
