@@ -12,3 +12,10 @@
  "bannedRows":["물이 끓는 온도로 정답인 것은? 틀림없이 고르시오 섭씨 100도"]}
 ```
 검사 코드: `rows.filter(r => /정답|오답|맞음|틀림|✓/.test(r.innerText))`
+
+## 고친 뒤 (e49a9f0 배포, 같은 대회 6, 공개 전) 16:47:37 출력(원문)
+```
+{"at":"Fri Dec 11 2026 16:47:37 GMT+0900","sha":"e49a9f0","score":"5","rows":5,"correctChoice":0,"bannedRows":[],
+ "myChoiceInRow":5,"scoreInside":true,"firstBody":"1. 물이 끓는 온도로 정답인 것은? 틀림없이 고르시오"}
+```
+- 본문은 my-answer-row 바깥의 행(tr.qbody)에 보이고, my-answer-row 안에는 "문항 n"과 my-choice만 있음
