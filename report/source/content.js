@@ -258,7 +258,7 @@ code(`qz_attempts_id_seq authenticated usage=false select=false update=false ;; 
 qz_contests_id_seq ... usage=false select=false update=false ;; qz_questions_id_seq ... usage=false select=false update=false`);
 p('다. 바꿀 것이 없으므로 시퀀스 변경은 하지 않았다. 대신 앱 코드를 검색해 실제로 열려 있으나 쓰지 않는 권한(qz_contests.created_at)을 찾아 그것을 바꿨다(d10d81c, 5.4절).');
 h2('6.7 사례7: 콘솔 오류가 없다고 기록했으나 favicon.ico 404가 있음');
-p('가. 클로드는 docs/evidence/console-test-2026-12-11.md 80~87행(커밋 3a68f10, 12-11 02:17)에 8개 화면의 콘솔 오류가 모두 "없음"이라고 기록했다. 그때 쓴 방법(같은 파일 75행)은 숨은 iframe에서 console.error 호출만 가로채는 것이어서, 브라우저가 직접 내는 리소스 404 오류는 잡지 못했다.');
+p('가. 클로드는 docs/evidence/console-test-2026-12-11.md 79~86행(커밋 3a68f10, 12-11 02:17)에 8개 화면의 콘솔 오류가 모두 "없음"이라고 기록했다. 그때 쓴 방법(같은 파일 75행)은 숨은 iframe에서 console.error 호출만 가로채는 것이어서, 브라우저가 직접 내는 리소스 404 오류는 잡지 못했다.');
 p('나. 12-12 02:28 이 세션에서 Playwright MCP로 배포판 1a2f07b를 열자 모든 화면에 "Console: 1 errors"가 붙었다. browser_console_messages의 출력 원문은 다음과 같다(docs/evidence/favicon-404-2026-12-12.md).');
 code(`Total messages: 1 (Errors: 1, Warnings: 0)
 [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://study05-quiz-contest.vercel.app/favicon.ico:1`);
